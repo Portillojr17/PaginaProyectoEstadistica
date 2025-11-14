@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normal - Calculadora de Probabilidades</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    
+    <header>
+        <h1>Calculadora de Distribuciones de Probabilidad</h1>
+    </header>
+
+    <nav class="menu-navegacion">
+        <a href="index.html">Página Principal</a>
+        <a href="binomial.html">Binomial</a>
+        <a href="poisson.html">Poisson</a>
+        <a href="exponencial.html">Exponencial</a>
+        <a href="normal.html" class="active">Normal</a>
+        <a href="acerca_de.html">Acerca de</a>
+    </nav>
+
+    <main>
+        <section class="contenedor">
+            
+            <div id="info">
+                <h3>Distribución Normal (Cálculo de Área)</h3>
+                <p>Calcula la probabilidad para una variable continua que sigue una campana de Gauss, definida por su media (μ) y desviación estándar (σ).</p>
+            </div>
+
+            <div class="datos-curso">
+                <h4>Fórmula de Densidad: f(x)</h4>
+                <img src="imagenes/normal.png" 
+                    alt="Fórmula de la distribución normal">
+                <p><strong>Variables:</strong></p>
+                <ul>
+                    <li><strong>μ (mu):</strong> La media (centro de la campana).</li>
+                    <li><strong>σ (sigma):</strong> La desviación estándar (ancho de la campana).</li>
+                    <li><strong>x:</strong> Valor en el eje horizontal.</li>
+                </ul>
+            </div>
+
+            <div id="formulario">
+                <div class="form-group">
+                    <label for="mu"></i> μ (media):</label>
+                    <input id="mu" type="number" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="sigma"></i> σ (desviación estándar):</label>
+                    <input id="sigma" type="number" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="calcType"></i> Tipo de Cálculo:</label>
+                    <select id="calcType">
+                        <option value="lessThan">P(X ≤ x)</option>
+                        <option value="greaterThan">P(X ≥ x)</option>
+                        <option value="between">P(x₁ ≤ X ≤ x₂)</option>
+                    </select>
+                </div>
+                <div id="xInputs" class="form-group">
+                    <div id="x1-group">
+                        <label id="x1Label" for="x1"></i> x (Valor límite):</label>
+                        <input id="x1" type="number" step="0.01">
+                    </div>
+                    <div id="x2-group" style="display:none; margin-top: 1.2rem;">
+                        <label id="x2Label" for="x2"></i> x₂ (Límite superior):</label>
+                        <input id="x2" type="number" step="0.01">
+                    </div>
+                </div>
+                <button id="btnCalcular" class="form-group">Calcular</button>
+            </div>
+
+            <div id="resultado"></div>
+
+            <canvas id="grafico" width="400" height="200" style="margin-top: 20px;"></canvas>
+
+        </section>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/main.js"></script> <script src="js/js/normal.js"></script> </body>
+</html>

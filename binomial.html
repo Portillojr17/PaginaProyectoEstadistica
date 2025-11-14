@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binomial - Calculadora de Probabilidades</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    
+    <header>
+        <h1>Calculadora de Distribuciones de Probabilidad</h1>
+    </header>
+
+    <nav class="menu-navegacion">
+        <a href="index.html">Página Principal</a>
+        <a href="binomial.html" class="active">Binomial</a>
+        <a href="poisson.html">Poisson</a>
+        <a href="exponencial.html">Exponencial</a>
+        <a href="normal.html">Normal</a>
+        <a href="acerca_de.html">Acerca de</a>
+    </nav>
+
+    <main>
+        <section class="contenedor">
+            
+            <div id="info">
+                <h3>Distribución Binomial</h3>
+                <p>Enseña como calcular la probabilidad de ciertos número de éxitos en una serie de ensayos, utilizado comunmente para un experimento que se repite varias veces.</p>
+            </div>
+
+            <div class="datos-curso">
+                <h4>Fórmula: P(X = k)</h4>
+
+                <img src="imagenes/binominalformula.png " 
+                     alt="Fórmula de la distribución binomial">
+
+                <p><strong>Variables:</strong></p>
+                <ul>
+                    <li><strong>n:</strong> Número total de ensayos.</li>
+                    <li><strong>x:</strong> Número de éxitos deseados.</li>
+                    <li><strong>p:</strong> Probabilidad de éxito en un solo ensayo.</li>
+                </ul>
+            </div>
+
+            <div id="formulario">
+                <div class="form-group">
+                    <label for="n"></i> n (número de ensayos):</label>
+                    <input id="n" type="number">
+                </div>
+                <div class="form-group">
+                    <label for="p"></i> p (probabilidad de éxito):</label>
+                    <input id="p" type="number" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="x"></i> x (número de éxitos):</label>
+                    <input id="x" type="number">
+                </div>
+                <button id="btnCalcular" class="form-group">Calcular</button>
+            </div>
+
+            <div id="resultado"></div>
+
+            <canvas id="grafico" width="400" height="200" style="margin-top: 20px;"></canvas>
+
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/main.js"></script> <script src="js/js/binomial.js"></script> </body>
+</html>

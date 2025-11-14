@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exponencial - Calculadora de Probabilidades</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    
+    <header>
+        <h1>Calculadora de Distribuciones de Probabilidad</h1>
+    </header>
+
+    <nav class="menu-navegacion">
+        <a href="index.html">Página Principal</a>
+        <a href="binomial.html">Binomial</a>
+        <a href="poisson.html">Poisson</a>
+        <a href="exponencial.html" class="active">Exponencial</a>
+        <a href="normal.html">Normal</a>
+        <a href="acerca_de.html">Acerca de</a>
+    </nav>
+
+    <main>
+        <section class="contenedor">
+            
+            <div id="info">
+                <h3>Distribución Exponencial</h3>
+                <p>Se utiliza para modelar el tiempo que transcurre entre la ocurrencia de eventos que suceden de manera continua y aleatoria a una tasa constante (λ, lambda).</p>
+            </div>
+
+            <div class="datos-curso">
+                <h4>Fórmulas Clave</h4>
+
+                <img src="imagenes/Exponencial.jpeg" 
+                alt="Fórmula de la distribución exponencial">
+
+                <p>La media = λ y la Probabilidad Acumulada es $P(X \le x) = 1 - e^{-\ λx}$.</p>
+
+                <p><strong>Variables:</strong></p>
+                <ul>
+                    <li>λ (lambda): Tasa promedio de eventos.</li>
+                    <li>x: Valor de tiempo.</li>
+                    <li>e: Constante de Euler.</li>
+                </ul>
+            </div>
+            
+            <div id="calculo-parametros">
+                <h3>Cálculo de Parámetros (λ o Media)</h3>
+                <p>Ingresa la media o la tasa (λ) para calcular el parámetro opuesto.</p>
+
+                <div class="form-group">
+                    <label for="inputParametro">Valor a convertir (λ o media):</label>
+                    <input id="inputParametro" type="number" step="0.001">
+                </div>
+                
+                <div class="form-group radio-group">
+                    <input type="radio" id="calcLambda" name="parametro_a_calcular" value="lambda" checked>
+                    <label for="calcLambda">Calcular λ (Tasa)</label>
+                    
+                    <input type="radio" id="calcMedia" name="parametro_a_calcular" value="media">
+                    <label for="calcMedia">Calcular u (Media)</label>
+                </div>
+
+                <button id="btnCalcularParametro" class="form-group">Calcular Parámetro</button>
+                <div id="resultadoParametro"></div>
+            </div>
+
+            <div id="formulario">
+                <h3>Cálculo de Probabilidad</h3>
+                <div class="form-group">
+                    <label for="lambdaProbabilidad"><i class="fas fa-divide"></i> λ (tasa promedio):</label>
+                    <input id="lambdaProbabilidad" type="number" step="0.01">
+                </div>
+
+                <div class="form-group radio-group">
+                    <p>Selecciona el tipo de probabilidad:</p>
+                    <input type="radio" id="probMenor" name="tipo_probabilidad" value="menor" checked>
+                    <label for="probMenor">P(X < x)</label><br>
+                    
+                    <input type="radio" id="probMayor" name="tipo_probabilidad" value="mayor">
+                    <label for="probMayor">P(X > x)</label><br>
+                    
+                    <input type="radio" id="probEntre" name="tipo_probabilidad" value="entre">
+                    <label for="probEntre">P(x_1\ X \x_2)</label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="x1">Valor de tiempo (x):</label>
+                    <input id="x1" type="number" step="0.01">
+                </div>
+                
+                <div class="form-group" id="x2-group" style="display:none;">
+                    <label for="x2">Valor de tiempo (x_2):</label>
+                    <input id="x2" type="number" step="0.01">
+                </div>
+
+                <button id="btnCalcularProbabilidad" class="form-group">Calcular Probabilidad</button>
+            </div>
+
+            <div id="resultadoProbabilidad"></div>
+
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/main.js"></script> 
+    <script src="js/js/exponencial.js"></script> 
+</body>
+</html>
